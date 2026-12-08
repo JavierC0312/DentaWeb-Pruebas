@@ -1,0 +1,254 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-surface: #f8faf9;
+  --color-surface-dim: #d8dada;
+  --color-surface-container: #eceeed;
+  --color-surface-container-high: #e6e9e8;
+  --color-surface-container-highest: #e1e3e2;
+
+  --color-on-surface: #191c1c;
+  --color-on-surface-variant: #3f484b;
+
+  --color-primary: #005566;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #136f83;
+  --color-on-primary-container: #b4edff;
+
+  --color-secondary: #006a66;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #81f2eb;
+
+  --color-tertiary: #912522;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #b23d37;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+
+  --color-outline: #6f797c;
+  --color-outline-variant: #bec8cc;
+
+  --color-login-background: #f0f5f5;
+  --color-login-muted: #64748b;
+  --color-login-heading: #1e293b;
+  --color-login-input: #f1f4f3;
+  --color-login-active: #2a9d8f;
+  --color-login-active-hover: #238b7e;
+  --color-login-icon: #94a3b8;
+  --color-login-border: #cbd5e1;
+  --color-login-divider: #e2e8f0;
+  --color-login-social-hover: #e8eceb;
+  --color-login-social-border: #d1d9d8;
+  --color-login-google-blue: #4285f4;
+  --color-login-google-green: #34a853;
+  --color-login-google-yellow: #fbbc05;
+  --color-login-google-red: #ea4335;
+
+  --background-image-login-backdrop: radial-gradient(ellipse at 50% 0%, rgb(19 111 131 / 8%) 0%, transparent 60%), radial-gradient(ellipse at 80% 100%, rgb(56 178 172 / 6%) 0%, transparent 50%);
+
+  --shadow-login-card: 0 8px 24px -4px rgb(19 111 131 / 6%), 0 2px 6px -1px rgb(19 111 131 / 3%);
+  --shadow-login-tab: 0 2px 8px rgb(42 157 143 / 30%);
+  --shadow-login-input-focus: 0 0 0 3px rgb(42 157 143 / 12%);
+  --shadow-login-button: 0 4px 14px rgb(42 157 143 / 35%);
+  --shadow-login-button-hover: 0 6px 20px rgb(42 157 143 / 45%);
+
+  --animate-auth-blob-a: auth-blob-a 28s ease-in-out infinite alternate;
+  --animate-auth-blob-b: auth-blob-b 34s ease-in-out infinite alternate;
+  --animate-auth-blob-c: auth-blob-c 40s ease-in-out infinite alternate;
+  --animate-auth-card-in: auth-card-in 300ms ease-out both;
+  --animate-modal-overlay-in: modal-overlay-in 200ms ease-out both;
+  --animate-modal-panel-in: modal-panel-in 220ms ease-out both;
+}
+
+@keyframes auth-blob-a {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(8%, 6%) scale(1.1);
+  }
+}
+
+@keyframes auth-blob-b {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-9%, 5%) scale(1.08);
+  }
+}
+
+@keyframes auth-blob-c {
+  from {
+    transform: translate(0, 0) scale(1.05);
+  }
+  to {
+    transform: translate(5%, -8%) scale(1);
+  }
+}
+
+@keyframes auth-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes modal-panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-auth-blob-a,
+  .animate-auth-blob-b,
+  .animate-auth-blob-c,
+  .animate-auth-card-in,
+  .animate-modal-overlay-in,
+  .animate-modal-panel-in {
+    animation: none;
+  }
+}
+
+/* Páginas nuevas: usa tokens (bg-surface, text-on-surface, border-outline-variant,
+   bg-on-primary como card). html.dark los redefine; no hace falta dark: extra. */
+html.dark {
+  color-scheme: dark;
+
+  --color-surface: #0e1415;
+  --color-surface-dim: #0a1011;
+  --color-surface-container: #1a2223;
+  --color-surface-container-high: #20292b;
+  --color-surface-container-highest: #263032;
+
+  --color-on-surface: #e2e5e4;
+  --color-on-surface-variant: #b3bdbf;
+
+  --color-primary: #5ec8d6;
+  --color-on-primary: #152022;
+  --color-primary-container: #2a8a9a;
+  --color-on-primary-container: #c5f4ff;
+
+  --color-secondary: #5dccc6;
+  --color-on-secondary: #003735;
+  --color-secondary-container: #00504d;
+
+  --color-tertiary: #ffb4ab;
+  --color-on-tertiary: #690005;
+  --color-tertiary-container: #93000a;
+
+  --color-error: #ffb4ab;
+  --color-error-container: #93000a;
+
+  --color-outline: #8b9598;
+  --color-outline-variant: #3d494c;
+
+  --color-login-background: #0e1415;
+  --color-login-muted: #b3bdbf;
+  --color-login-heading: #e2e5e4;
+  --color-login-input: #1a2223;
+  --color-login-active: #2a9d8f;
+  --color-login-active-hover: #34b3a3;
+  --color-login-icon: #8b9598;
+  --color-login-border: #3d494c;
+  --color-login-divider: #263032;
+  --color-login-social-hover: #1a2223;
+  --color-login-social-border: #3d494c;
+
+  --background-image-login-backdrop: radial-gradient(ellipse at 50% 0%, rgb(94 200 214 / 14%) 0%, transparent 60%), radial-gradient(ellipse at 80% 100%, rgb(42 157 143 / 10%) 0%, transparent 50%);
+}
+
+@layer base {
+  html {
+    --app-vvh: 100svh;
+    min-height: 100svh;
+    height: auto;
+    background-color: var(--color-surface);
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    height: auto;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  #root {
+    min-height: 100svh;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  html.theme-transitioning,
+  html.theme-transitioning *:not(.theme-switch-thumb),
+  html.theme-transitioning *:not(.theme-switch-thumb)::before,
+  html.theme-transitioning *:not(.theme-switch-thumb)::after {
+    transition-property: background-color, color, border-color, box-shadow, fill, stroke;
+    transition-duration: 180ms;
+    transition-timing-function: ease;
+  }
+
+  html.dark
+    :where(button, select, a, .sede-opcion, .catalogo-buscador-input, [role='button'], [role='option'], [class*='cursor-pointer']):hover:not(
+      :disabled
+    ) {
+    background-image: linear-gradient(
+      rgb(42 157 143 / 14%),
+      rgb(42 157 143 / 14%)
+    );
+  }
+
+  html.dark .sede-opcion:hover > :where(button, a) {
+    background-image: none;
+  }
+
+  html.dark .catalogo-buscador-input:hover,
+  html.dark .catalogo-fila:hover > td {
+    background-image: linear-gradient(
+      rgb(42 157 143 / 14%),
+      rgb(42 157 143 / 14%)
+    );
+  }
+
+  html.dark .catalogo-accion:hover {
+    background-image: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transitioning,
+  html.theme-transitioning *:not(.theme-switch-thumb),
+  html.theme-transitioning *:not(.theme-switch-thumb)::before,
+  html.theme-transitioning *:not(.theme-switch-thumb)::after {
+    transition-duration: 0ms !important;
+  }
+}
